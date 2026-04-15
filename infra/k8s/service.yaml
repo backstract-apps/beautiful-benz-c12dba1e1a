@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: beautiful-benz-c12dba1e1a-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: beautiful-benz-c12dba1e1a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

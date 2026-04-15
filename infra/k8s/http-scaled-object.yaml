@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-benz-c12dba1e1a-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-29f474-coll-e86b3ea94c5c41ecaaa5e3751cc82b6a/ # e.g. /infallible-naveen-... beautiful-benz-c12dba1e1a/
+  scaleTargetRef:
+    name: beautiful-benz-c12dba1e1a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-benz-c12dba1e1a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
